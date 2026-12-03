@@ -251,6 +251,7 @@ EECS-4412-Project/
 ### Output Files
 
 Results are saved in `Assignment3/Task1-Association/task1_results/`.
+The results are also available in the Excel workbook `task1_association_results.xlsx`.
 
 | File | Contents |
 |---|---|
@@ -358,6 +359,7 @@ python Assignment3/Task2-Sequential/task2-sequential.py
 ### Output Files
 
 Results are saved in `Assignment3/Task2-Sequential/task2_results/`.
+The results are also available in the Excel workbook `task2_sequential_results.xlsx`.
 
 | File | Contents |
 |---|---|
