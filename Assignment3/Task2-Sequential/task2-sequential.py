@@ -193,6 +193,27 @@ top_rules.to_csv(
     index=False,
 )
 
+
+def save_results_to_excel():
+    workbook_path = OUTPUT / "task2_sequential_results.xlsx"
+    sheets = {
+        "raw_trips": raw,
+        "processed_trip_events": trips[COLUMNS + ["purpose"]],
+        "person_sequences": sequence_table,
+        "top_two_patterns": pattern_table,
+        "candidate_rules": rules,
+        "top_two_rules": top_rules,
+    }
+
+    with pd.ExcelWriter(workbook_path, engine="xlsxwriter") as writer:
+        for sheet_name, result in sheets.items():
+            result.to_excel(writer, sheet_name=sheet_name, index=False)
+
+    return workbook_path
+
+
+workbook_path = save_results_to_excel()
+
 # Display the two most frequent patterns and the two top rules.
 print("\nTWO MOST FREQUENT SEQUENTIAL PATTERNS")
 print(pattern_table.to_string(index=False))
@@ -203,3 +224,4 @@ print(top_rules.to_string(index=False))
 print("\nPersons analysed:", len(sequences))
 print("Trips analysed:", len(trips))
 print("Results saved to:", OUTPUT)
+print("Excel workbook saved to:", workbook_path)

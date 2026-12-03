@@ -8,7 +8,7 @@ from mlxtend.preprocessing import TransactionEncoder
 
 
 BASE = Path(__file__).resolve().parent
-ROOT = BASE.parent
+ROOT = BASE.parent.parent
 OUTPUT = BASE / "task1_results"
 OUTPUT.mkdir(exist_ok=True)
 
@@ -215,6 +215,27 @@ highest.to_csv(
     index=False,
 )
 
+
+def save_results_to_excel():
+    workbook_path = OUTPUT / "task1_association_results.xlsx"
+    sheets = {
+        "raw_households": raw,
+        "processed_households": processed,
+        "top_five_itemsets": itemsets,
+        "all_candidate_rules": rules,
+        "four_selected_rules": selected,
+        "top_two_rules_interest": highest,
+    }
+
+    with pd.ExcelWriter(workbook_path, engine="xlsxwriter") as writer:
+        for sheet_name, result in sheets.items():
+            result.to_excel(writer, sheet_name=sheet_name, index=False)
+
+    return workbook_path
+
+
+workbook_path = save_results_to_excel()
+
 print("\nFIVE MOST FREQUENT ITEMSETS")
 print(itemsets.to_string(index=False))
 
@@ -223,3 +244,4 @@ print(selected.to_string(index=False))
 
 print("\nHouseholds analysed:", len(data))
 print("Results saved to:", OUTPUT)
+print("Excel workbook saved to:", workbook_path)
