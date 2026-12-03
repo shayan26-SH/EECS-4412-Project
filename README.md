@@ -235,7 +235,7 @@ python -m pip install pandas numpy mlxtend
 From the repository root, run:
 
 ```bash
-python Assingment3/Task1-Association/task1_association.py
+python Assignment3/Task1-Association/task1_association.py
 ```
 
 The expected folder structure is:
@@ -243,14 +243,14 @@ The expected folder structure is:
 ```text
 EECS-4412-Project/
 ├── hhpub_202609201846.csv
-└── Assingment3/
+└── Assignment3/
     └── Task1-Association/
         └── task1_association.py
 ```
 
 ### Output Files
 
-Results are saved in `Assingment3/Task1-Association/task1_results/`.
+Results are saved in `Assignment3/Task1-Association/task1_results/`.
 
 | File | Contents |
 |---|---|
@@ -344,20 +344,20 @@ With `ROOT = BASE.parent.parent`, use this structure:
 ```text
 EECS-4412-Project/
 ├── trippub_202609201847.csv
-└── Assingment3/
-    └── Task2/
-        └── task2_sequential.py
+└── Assignment3/
+    └── Task2-Sequential/
+        └── task2-sequential.py
 ```
 
 From the repository root, run:
 
 ```bash
-python Assingment3/Task2/task2_sequential.py
+python Assignment3/Task2-Sequential/task2-sequential.py
 ```
 
 ### Output Files
 
-Results are saved in `Assingment3/Task2/task2_results/`.
+Results are saved in `Assignment3/Task2-Sequential/task2_results/`.
 
 | File | Contents |
 |---|---|
