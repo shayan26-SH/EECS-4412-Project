@@ -229,7 +229,7 @@ The selected measures should be checked against the measures covered in Module 0
 Install the required packages:
 
 ```bash
-python -m pip install pandas numpy mlxtend
+python -m pip install pandas numpy mlxtend xlsxwriter
 ```
 
 From the repository root, run:
@@ -335,7 +335,7 @@ Confidence = People containing the complete ordered pattern
 ### Installation
 
 ```bash
-python -m pip install pandas prefixspan
+python -m pip install pandas prefixspan xlsxwriter
 ```
 
 ### Folder Structure and Execution
