@@ -96,7 +96,11 @@ grouped = trips.groupby(
     sort=True,
 )["purpose"].agg(list)
 
-sequences = grouped.tolist()
+purpose_labels = sorted(PURPOSES.values())
+purpose_ids = {purpose: index for index, purpose in enumerate(purpose_labels)}
+sequences = grouped.map(
+    lambda sequence: [purpose_ids[purpose] for purpose in sequence]
+).tolist()
 
 # Stop if cleaning left no person sequences to analyze.
 if not sequences:
@@ -111,15 +115,22 @@ sequence_table.to_csv(
     OUTPUT / "person_sequences.csv",
     index=False,
 )
+del grouped
 
 # Find the two most frequent ordered patterns, each at least two purposes long.
 # Patterns can have gaps; for example, A -> C can occur in A -> B -> C.
 miner = PrefixSpan(sequences)
 miner.minlen = 2
-patterns = miner.topk(2)
+pattern_ids = miner.topk(2)
 
-if len(patterns) < 2:
+if len(pattern_ids) < 2:
     raise ValueError("Fewer than two sequential patterns exist.")
+
+# Keep the miner's compact integer representation out of the saved results.
+patterns = [
+    (count, [purpose_labels[purpose_id] for purpose_id in pattern])
+    for count, pattern in pattern_ids
+]
 
 # Convert the results into rows with counts and support proportions.
 pattern_rows = [
@@ -155,9 +166,11 @@ def contains_subsequence(sequence, pattern):
 rule_rows = []
 
 for count, pattern in patterns:
-    for split in range(1, len(pattern)):
-        antecedent = pattern[:split]
-        consequent = pattern[split:]
+    pattern_ids = [purpose_ids[purpose] for purpose in pattern]
+
+    for split in range(1, len(pattern_ids)):
+        antecedent = pattern_ids[:split]
+        consequent = pattern_ids[split:]
 
         # Count people whose sequence contains the antecedent in order.
         antecedent_count = sum(
@@ -166,8 +179,12 @@ for count, pattern in patterns:
         )
 
         rule_rows.append({
-            "antecedent": " -> ".join(antecedent),
-            "consequent": " -> ".join(consequent),
+            "antecedent": " -> ".join(
+                purpose_labels[purpose_id] for purpose_id in antecedent
+            ),
+            "consequent": " -> ".join(
+                purpose_labels[purpose_id] for purpose_id in consequent
+            ),
             "person_count": count,
             "support": count / len(sequences),
             "antecedent_count": antecedent_count,
