@@ -31,7 +31,7 @@ print("Shape:", trip.shape)
 
 household = pd.read_csv(
     PROJECT_DIR / "hhpub_202609201846.csv",
-    usecols=["HOUSEID", "HHSIZE", "HHVEHCNT", "WRKCOUNT"],
+    usecols=["HOUSEID", "HHSIZE", "HHVEHCNT", "WRKCOUNT", "DRVRCNT"],
     low_memory=False
 )
 
@@ -54,7 +54,8 @@ pca_columns = [
     "R_AGE",
     "HHSIZE",
     "HHVEHCNT",
-    "WRKCOUNT"
+    "WRKCOUNT",
+    "DRVRCNT"
 ]
 
 pca_data = trip[pca_columns].copy()
