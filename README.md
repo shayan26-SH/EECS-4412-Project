@@ -99,7 +99,26 @@ From the repository root, run:
 python Assignment2/Task1/task1_pca.py
 ```
 
-The script joins trip and household records using `HOUSEID`, cleans and standardizes six numeric variables, and retains three principal components. Together, the components explain **76.66%** of the variance.
+The script joins trip and household records using `HOUSEID`, cleans and standardizes seven numeric variables, and retains three principal components. The updated analysis includes `DRVRCNT` (household driver count), with **920,406 valid observations** after preprocessing.
+
+| Variable | Description |
+|---|---|
+| `TRPMILES` | Trip distance in miles |
+| `TRVLCMIN` | Trip duration in minutes |
+| `R_AGE` | Traveller age |
+| `HHSIZE` | Household size |
+| `HHVEHCNT` | Household vehicle count |
+| `WRKCOUNT` | Household worker count |
+| `DRVRCNT` | Household driver count |
+
+| Principal component | Explained variance |
+|---|---:|
+| PC1 | 39.62% |
+| PC2 | 21.30% |
+| PC3 | 14.98% |
+| **Total** | **75.90%** |
+
+PC1 mainly reflects household size, driver count, worker count, and vehicle availability, with traveller age contributing in the opposite direction. PC2 primarily reflects trip distance and duration. PC3 mainly reflects traveller age and household vehicle availability.
 
 The script and its figures are grouped in `Assignment2/Task1/`. Input paths are relative to the script, so it runs from any working directory. It saves the explained-variance chart, PC1-versus-PC2 scatter plot and a PCA-only `task1_pca_scores.xlsx` workbook in `Assignment2/Task1/results/`. Charts are saved without opening interactive windows.
 
